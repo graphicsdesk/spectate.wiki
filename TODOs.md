@@ -1,0 +1,1 @@
+Tutorial for new developers? See https://svelte.dev/blog/svelte-for-new-developers
