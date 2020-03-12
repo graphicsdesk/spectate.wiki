@@ -1,0 +1,1 @@
+To test a page, publish it on `/News` and `/dummy`.
