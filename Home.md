@@ -1,1 +1,1 @@
-Welcome to the spectate wiki!
+Welcome to the Spectate wiki!
