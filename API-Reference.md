@@ -13,7 +13,21 @@ These are common Spectate commands:
   update        Update Spectate itself
 ```
 
+In this API reference, the "Spectate config" refers to the configuration options for Spectate projects set in the "spectate" key of `package.json`.
+
+### `spectate create`
+
+<pre>
+$ spectate create [<var>template-option</var>]
+</pre>
+
+There is one template option, `embed`. All it does is set `IS_EMBED` to true in the Spectate config. Embeds are projects that are not standalone pages, projects that should just be left as embedded HTML in the Arc story ([example](https://www.columbiaspectator.com/news/2020/03/25/as-majors-case-awaits-trial-experts-say-public-urgency-has-led-to-unfair-treatment-of-youth-suspects)). When publishing embeds, just copy the HTML build into an HTML block an Arc. The contents of `<head>` will get server-side-rendered into a heightless `<p>`, and, for some reason, the non-text-element-having `<p>` will have ineffectual margins.
+
 ### `spectate download`
+
+<pre>
+$ spectate download
+</pre>
 
 Runs `/process/download-doc.js`, which lives in your project, with keys stored in the Spectate directory. The script downloads the Google Doc and processes its contents with ArchieML.
 
