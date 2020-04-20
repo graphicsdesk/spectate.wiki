@@ -13,7 +13,14 @@ These are common Spectate commands:
   update        Update Spectate itself
 ```
 
-In this API reference, the "Spectate config" refers to the configuration options for Spectate projects set in the "spectate" key of `package.json`.
+### Spectate config
+
+Every project's Spectate config lives in the "spectate" key of its `package.json`. Currently, there are 3 configuration settings for the page UI:
+* `USE_NEWS_NAV`: Show a News navbar (a navbar with just the CDS logo)
+* `USE_EYE_NAV`: Show an Eye navbar (a navbar with the Eye logo and standard links)
+* `USE_COVER_HED`: Sort of a legacy Spectate feature. Puts the headline on a cover ([example](https://www.columbiaspectator.com/eye-lead/2019/11/26/in-2015-union-theological-seminary-announced-it-would-sell-its-air-rights-students-feel-it-sold-its-values-too/).)
+
+The other two configuration keys, `IS_EMBED` and `DOC_URL`, are explained in the [`spectate create`](#spectate-create) and [`spectate init`](#spectate-init) sections, respectively.
 
 ### `spectate create`
 
@@ -22,6 +29,12 @@ $ spectate create [<var>template-option</var>]
 </pre>
 
 There is one template option, `embed`. All it does is set `IS_EMBED` to true in the Spectate config. Embeds are projects that are not standalone pages, projects that should just be left as embedded HTML in the Arc story ([example](https://www.columbiaspectator.com/news/2020/03/25/as-majors-case-awaits-trial-experts-say-public-urgency-has-led-to-unfair-treatment-of-youth-suspects)). When publishing embeds, just copy the HTML build into an HTML block an Arc. The contents of `<head>` will get server-side-rendered into a heightless `<p>`, and, for some reason, the non-text-element-having `<p>` will have ineffectual margins.
+
+### `spectate init`
+
+Asks for a slug. _Verifies it TK._
+
+Asks for a Google Docs link. If the link is valid, sets it to `DOC_URL` in the Spectate config.
 
 ### `spectate download`
 
