@@ -44,11 +44,11 @@ $ spectate download
 
 Runs `/process/download-doc.js`, which lives in your project, with keys stored in the Spectate directory. The script downloads the Google Doc and processes its contents with ArchieML.
 
-**ArchieML:** The ArchieML output is prettified and written to `/data/doc.json`. Sometimes you may want to import variables stored in the Google Doc to the script, but this may be a bad idea if your doc is large because it would be put into the JavaScript build. I basically just have this file to debug formatting errors from the doc download.
+The **ArchieML** output is prettified and written to `/data/doc.json`. Sometimes you may want to import variables stored in the Google Doc to the script, but this may be a bad idea if your doc is large because it would be put into the JavaScript build. I basically just have this file to debug formatting errors from the doc download.
 
 The ArchieML output is also stored in the PostHTML config (`.posthtmlrc`) as the [`locals` object](https://github.com/posthtml/posthtml-expressions#options) for the [Expressions plugin](https://github.com/posthtml/posthtml-expressions). (When changing locals for posthtml-expressions, live reload [seems](https://github.com/parcel-bundler/parcel/issues/2317) to only invalidate the cache of `.posthtmlrc` and not JavaScript configs.)
 
-**PostHTML:** The [Expressions](https://github.com/posthtml/posthtml-expressions) plugin isn't meant to be very smart. Consider this code block, which should only render multiple paragraphs if the [local](https://github.com/posthtml/posthtml-expressions#locals) `text` [exists](https://stackoverflow.com/questions/5113374/javascript-check-if-variable-exists-is-defined-initialized) (which is determined by whether the `text` variable exists in the Google Doc).
+The **PostHTML** [Expressions](https://github.com/posthtml/posthtml-expressions) plugin isn't meant to be very smart. Consider this code block, which should only render multiple paragraphs if the [local](https://github.com/posthtml/posthtml-expressions#locals) `text` [exists](https://stackoverflow.com/questions/5113374/javascript-check-if-variable-exists-is-defined-initialized) (which is determined by whether the `text` variable exists in the Google Doc).
 
 ```html
 <if condition="typeof text !== 'undefined'">
