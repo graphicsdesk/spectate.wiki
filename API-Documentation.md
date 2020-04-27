@@ -15,7 +15,7 @@ These are common Spectate commands:
   update        Update Spectate itself
 ```
 
-### Spectate config
+## Spectate config
 
 A Spectate project can be configured through the `spectate` field in its `package.json`. Currently, there are 3 configuration settings for the page UI:
 * `USE_NEWS_NAV`: Show a News navbar (a navbar with just the CDS logo)
@@ -24,13 +24,40 @@ A Spectate project can be configured through the `spectate` field in its `packag
 
 Two other configuration keys, `IS_EMBED` and `DOC_URL`, are explained in the [`spectate create`](#spectate-create) and [`spectate init`](#spectate-init) sections, respectively.
 
+## Run time
+
+### Article hoisting
+
+Arc stories are server-side rendered into an `<article>` node that is pushed deep into various Bootstrap grid elements and Arc styling containers. The uppermost structure looks like this:
+```
+div#pb-root
+  section#top
+  section#main
+    ..
+      article
+    ..
+  section#bottom
+```
+
+At runtime, the uppermost container `section#main` is replaced with the `<article>` node. The structure becomes:
+```
+div#pb-root
+  section#top
+  article
+  section#bottom
+```
+
+This almost completely reduces style and layout conflicts that used to result from Spectate projects being stored in deeply nested containers. The hoisting function, `hoistArticle()`, is run only when `section#main` exists, which is detected using [`requestAnimationFrame()`](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame).
+
+## Spectate commands
+
 ### `spectate create`
 
 <pre>
 $ spectate create [<var>template-option</var>]
 </pre>
 
-There is one template option, `embed`. All it does is set `IS_EMBED` to true in the Spectate config. Embeds are projects that are not standalone pages, projects that should just be left as embedded HTML in the Arc story ([example](https://www.columbiaspectator.com/news/2020/03/25/as-majors-case-awaits-trial-experts-say-public-urgency-has-led-to-unfair-treatment-of-youth-suspects)). When publishing embeds, just copy the HTML build into an HTML block an Arc. The contents of `<head>` will get server-side-rendered into a heightless `<p>`, and, for some reason, the non-text-element-having `<p>` will have ineffectual margins.
+There is one template option, `embed`. All it does is set `IS_EMBED` to true in the Spectate config, which prevents [article hoisting](#article-hoisting). Embeds are projects that are not standalone pages, projects that should just be left as embedded HTML in the Arc story ([example](https://www.columbiaspectator.com/news/2020/03/25/as-majors-case-awaits-trial-experts-say-public-urgency-has-led-to-unfair-treatment-of-youth-suspects)). When publishing embeds, just copy the HTML build into an HTML block an Arc. The contents of `<head>` will get server-side-rendered into a heightless `<p>`, and, for some reason, the non-text-element-having `<p>` will have ineffectual margins.
 
 ### `spectate init`
 
