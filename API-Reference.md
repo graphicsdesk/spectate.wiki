@@ -15,12 +15,12 @@ These are common Spectate commands:
 
 ### Spectate config
 
-Every project's Spectate config lives in the "spectate" key of its `package.json`. Currently, there are 3 configuration settings for the page UI:
+A Spectate project can be configured through the `spectate` field in its `package.json`. Currently, there are 3 configuration settings for the page UI:
 * `USE_NEWS_NAV`: Show a News navbar (a navbar with just the CDS logo)
 * `USE_EYE_NAV`: Show an Eye navbar (a navbar with the Eye logo and standard links)
 * `USE_COVER_HED`: Sort of a legacy Spectate feature. Puts the headline on a cover ([example](https://www.columbiaspectator.com/eye-lead/2019/11/26/in-2015-union-theological-seminary-announced-it-would-sell-its-air-rights-students-feel-it-sold-its-values-too/).)
 
-The other two configuration keys, `IS_EMBED` and `DOC_URL`, are explained in the [`spectate create`](#spectate-create) and [`spectate init`](#spectate-init) sections, respectively.
+Two other configuration keys, `IS_EMBED` and `DOC_URL`, are explained in the [`spectate create`](#spectate-create) and [`spectate init`](#spectate-init) sections, respectively.
 
 ### `spectate create`
 
