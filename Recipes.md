@@ -1,6 +1,8 @@
 ## Svelte
 
-First we need to install the dependencies for Svelte.
+### Basic
+
+First, we need to install the dependencies for Svelte.
 
 ```
 npm install -D parcel-plugin-svelte svelte
@@ -15,4 +17,24 @@ const app = new App({
   target: document.getElementById('svelte-root'),
 });
 ```
+
+### SCSS
+
+To get SCSS working, we need to configure [Svelte's preprocessing](https://svelte.dev/docs#svelte_preprocess). First, install the necessary dependencies:
+```
+npm install -D svelte-preprocess-sass node-sass
+```
+
+Next, write a [`svelte.config.js`](https://github.com/DeMoorJasper/parcel-plugin-svelte#configuration) file with the following contents:
+```js
+const { sass } = require('svelte-preprocess-sass');
+
+module.exports = {
+  preprocess: {
+    style: sass({}, { name: 'scss' }),
+  },
+};
+```
+
+Now all `<style>` elements in your components that have a `type="text/sass"` or `lang="sass"` attribute will be preprocessed by sass.
 
