@@ -1,19 +1,13 @@
-This page contains detailed API reference documentation.
+This page contains detailed API reference documentation. Table of contents:
 
-```
-usage: spectate <command>
-
-These are common Spectate commands:
-  create        Create a Spectate project
-  init          Set remote links for a newly created project
-  clone         Clone an existing Spectate project
-  download      Download the Google Doc
-  build         Clear the contents of dist/ and npm run build
-  publish       Build and upload assets
-  gh-publish    Publish and push to a gh-pages branch
-  config-docs   Reset Google Docs authentication
-  update        Update Spectate itself
-```
+* [Spectate config](#spectate-config)
+* [Run time](#run-time)
+  * [Article hoisting](#article-hoisting)
+* [Spectate commands](#spectate-commands)
+  * [`spectate create`](#spectate-create)
+  * [`spectate init`](#spectate-init)
+  * [`spectate download`](#spectate-download)
+* [Docs configuration](#docs-configuration)
 
 ## Spectate config
 
