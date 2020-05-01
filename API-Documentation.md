@@ -1,4 +1,6 @@
-This page contains detailed API reference documentation. Table of contents:
+This page contains detailed API reference documentation.
+
+## Table of contents
 
 * [Spectate config](#spectate-config)
 * [Run time](#run-time)
