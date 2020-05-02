@@ -11,7 +11,8 @@ This page contains detailed API reference documentation.
   * [`spectate download`](#spectate-download)
   * [`spectate publish`](#spectate-publish)
     * [AWS setup](#aws-setup)
-* [Docs configuration](#docs-configuration)
+* [Google Docs and Spectate](#google-docs-and-spectate)
+  * [Doc-download configuration](#doc-download-configuration)
 
 ## Spectate config
 
@@ -137,7 +138,15 @@ See [this doc](https://docs.google.com/document/u/1/d/1C6WPRpabD6YXjQK3VnvjGy02f
 
 Run `cat ~/.aws/credentials`. If the output is the contents of the file you just made, you should now be able to run any publish command.
 
-## Docs Configuration
+## Google Docs and Spectate
+
+### ArchieML
+
+Google Docs are written in a markup language called [ArchieML](http://archieml.org/). You should check out [their syntax and reason for existence](http://archieml.org/).
+
+Docs are downloaded. Their text is then parsed and formatted. The output data is written as locals in the PostHTML config.
+
+### Docs Configuration
 
 It is possible to configure defaults for the [locals object](https://github.com/posthtml/posthtml-expressions#options), as well as the formatter for `doc-to-archieml`. This can be done though a `docs.config.js` file.
 
