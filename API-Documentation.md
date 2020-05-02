@@ -9,6 +9,8 @@ This page contains detailed API reference documentation.
   * [`spectate create`](#spectate-create)
   * [`spectate init`](#spectate-init)
   * [`spectate download`](#spectate-download)
+  * [`spectate publish`](#spectate-publish)
+    * [AWS setup](#aws-setup)
 * [Docs configuration](#docs-configuration)
 
 ## Spectate config
@@ -118,6 +120,22 @@ You could also account for the operation in an expression, but you might risk re
 ```
 
 Keep in mind that this only works for surface-level locals, not nested ones, because I am [shallow cloning](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) default locals with the ArchieML output and the config.
+
+### `spectate publish`
+
+#### AWS setup
+
+Part of publishing is uploading static assets (like stylesheets, scripts, and sometimes images) to Amazon Web Services' Simle Storage Service (S3). For that to work, write a new file at `~/.aws/credentials` with the contents below:
+
+<pre>
+[spectate]
+aws_access_key_id = <var>YOUR_ACCESS_KEY_ID</var>
+aws_secret_access_key = <var>YOUR_SECRET_ACCESS_KEY</var>
+</pre>
+
+See [this doc](https://docs.google.com/document/u/1/d/1C6WPRpabD6YXjQK3VnvjGy02fgxaARHbJTirm3Rzf8I/edit) for your access key.
+
+Run `cat ~/.aws/credentials`. If the output is the contents of the file you just made, you should now be able to run any publish command.
 
 ## Docs Configuration
 
