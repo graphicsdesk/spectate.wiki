@@ -60,9 +60,9 @@ There is one template option, `embed`. All it does is set `IS_EMBED` to true in 
 
 ### `spectate init`
 
-Asks for a slug. _Verifies it TK._
+It first asks for a slug which must be the name of an existing `graphicsdesk` repository.
 
-Asks for a Google Docs link. If the link is valid, sets it to `DOC_URL` in the Spectate config.
+It then asks for a Google Docs link. If the link is valid, sets it to `DOC_URL` in the Spectate config.
 
 ### `spectate download`
 
