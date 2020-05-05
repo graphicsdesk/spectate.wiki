@@ -20,7 +20,7 @@ const app = new App({
 
 ### SCSS
 
-To get SCSS working, we need to configure [Svelte's preprocessing](https://svelte.dev/docs#svelte_preprocess). First, install the necessary dependencies:
+To get SCSS working, we need to configure [Svelte's preprocessing](https://svelte.dev/docs#svelte_preprocess) with [`svelte-preprocess-sass`](https://github.com/ls-age/svelte-preprocess-sass). First, install the necessary dependencies:
 ```
 npm install -D svelte-preprocess-sass node-sass
 ```
