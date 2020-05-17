@@ -125,7 +125,9 @@ Keep in mind that this only works for surface-level locals, not nested ones, bec
 
 ### `spectate open-doc`
 
-This command can be run in the directory of any Spectate project (be sure to run `spectate update` first). It opens the Google Doc that powers that project.
+Make sure you have run `spectate update` and you are in the directory of a Spectate project.
+
+Running `spectate open-doc` will open the Google Doc that powers the Spectate project you're in.
 
 ### `spectate publish`
 
