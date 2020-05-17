@@ -10,6 +10,8 @@ When the ai2html script is run, the HTML output will be put into `src/` and the 
 
 ## Displaying ai2html HTML
 
-Running ai2html should have generated a new HTML file inside your `src/` directory. [Add a graphic](https://github.com/graphicsdesk/spectate/wiki/Adding-a-Graphic) to the Spectate project with `asset` as the filename of the new HTML file.
+Running ai2html should have generated a new HTML file inside your `src/` directory.
 
+[Add a graphic](https://github.com/graphicsdesk/spectate/wiki/Adding-a-Graphic) to the Spectate project with `asset` as the filename of the new HTML file.
 
+While the development server is running, every time you run ai2html, the page will automatically reload and show your changes.
