@@ -9,6 +9,7 @@ This page contains detailed API reference documentation.
   * [`spectate create`](#spectate-create)
   * [`spectate init`](#spectate-init)
   * [`spectate download`](#spectate-download)
+  * [`spectate open-doc`](#spectate-open-doc)
   * [`spectate publish`](#spectate-publish)
     * [AWS setup](#aws-setup)
 * [Google Docs and Spectate](#google-docs-and-spectate)
@@ -121,6 +122,10 @@ You could also account for the operation in an expression, but you might risk re
 ```
 
 Keep in mind that this only works for surface-level locals, not nested ones, because I am [shallow cloning](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) default locals with the ArchieML output and the config.
+
+### `spectate open-doc`
+
+This command can be run in the directory of any Spectate project (be sure to run `spectate update` first). It opens the Google Doc that powers that project.
 
 ### `spectate publish`
 
