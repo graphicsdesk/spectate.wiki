@@ -1,3 +1,3 @@
 Welcome to the Spectate Wiki.
 
-For a detailed API reference, take a look at the [[API Documentation]]
+For a detailed API reference, take a look at the [[API Documentation]].
