@@ -1,6 +1,6 @@
 Adding a graphic to a Spectate project is essentially inserting a custom HTML file somewhere inside the story.
 
-1. [Open the Google Doc](https://github.com/graphicsdesk/spectate/wiki/API-Documentation#spectate-open-doc) for the Spectate story.
+1. [Open the Google Doc](https://github.com/graphicsdesk/spectate/wiki/API-Documentation#spectate-open-doc) for the Spectate story. (It's highly recommended that you read about [how the Google Docs to `index.html` pipeline works](https://github.com/graphicsdesk/spectate/wiki/Google-Docs-and-ArchieML).)
 
 2. Inside the `body` array (anywhere underneath the green text that says `[+body]`), paste a graphic object:
 
