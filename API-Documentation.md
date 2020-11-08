@@ -14,6 +14,7 @@ This page contains detailed API reference documentation.
     * [AWS setup](#aws-setup)
 * [Google Docs and Spectate](#google-docs-and-spectate)
   * [Doc-download configuration](#doc-download-configuration)
+* [Glossary](#glossary)
 
 ## Spectate config
 
@@ -163,3 +164,9 @@ module.exports = {
   formatter: function(textRun) { ... return content; },
 };
 ```
+
+## Glossary
+
+#$## Slug
+
+A slug is a really short (1 – 4 words) label for an article. It consists of lowercase words connected by hyphens. Examples: property-acquisition, cd7-election-contributions, nypd-complaints-data.
