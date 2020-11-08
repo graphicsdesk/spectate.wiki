@@ -167,6 +167,6 @@ module.exports = {
 
 ## Glossary
 
-#$## Slug
+#### Slug
 
 A slug is a really short (1 – 4 words) label for an article. It consists of lowercase words connected by hyphens. Examples: property-acquisition, cd7-election-contributions, nypd-complaints-data.
