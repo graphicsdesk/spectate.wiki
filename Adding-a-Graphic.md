@@ -10,7 +10,7 @@ Adding a graphic to a Spectate project is essentially inserting a custom HTML fi
 {}
 ```
 
-(Replace `YOUR_FILE.html` with the filename of an HTML inside the `src/` directory.)
+(Replace `YOUR_FILE.html` with the filename of your HTML file inside the `src/` directory.)
 
 3. Run `spectate download` in the project directory.
 
