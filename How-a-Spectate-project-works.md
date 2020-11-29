@@ -2,7 +2,7 @@
 
 ## HTML and Google Docs
 
-(This section assumes you are comfortable with [HTML and CSS](https://docs.google.com/document/d/1qC8zC7lfk4TyNe2XIGwAVOa-oVDxmbnvwOGkqkguaZA/edit#heading=h.3gi99aop4c9n).)
+(This section assumes you are comfortable with [HTML](https://docs.google.com/document/d/1qC8zC7lfk4TyNe2XIGwAVOa-oVDxmbnvwOGkqkguaZA/edit#heading=h.3gi99aop4c9n).)
 
 The main driver of a Spectate web page is the `src/index.html` file. It uses data from an external source to create a web page. The most important piece of data used in `src/index.html` is an array of elements (a paragraph, an image, and a graphic are examples of an "element"). This array governs the placement of every paragraph, image, graphic, etc. on the web page. Spectate looks at each element of the array, and depending on the type of the element it is (paragraph, image, etc.), it adds the appropriate HTML to the web page. For instance, if Spectate sees a paragraph element, it will simply stack this HTML snippet onto the page:
 ```html
