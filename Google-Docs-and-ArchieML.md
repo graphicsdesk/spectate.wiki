@@ -1,6 +1,6 @@
-The content of a Spectate project is driven by a Google Doc. The Doc must be written in a markup language called ArchieML. It's very helpful to [familiarize yourself with it](http://archieml.org/).
+The content of a Spectate project is driven by a Google Doc. The Doc must be written in a special structured language called ArchieML. It's very helpful to [familiarize yourself with it](http://archieml.org/).
 
-The `spectate download` command downloads and parses the Google Doc, converting it into JSON. The ArchieML JSON output for [the template doc](https://docs.google.com/document/d/1JV2fVhKWMo1MHIJqL3oq10mRSOrWPO_iRnRkmD92N5g/edit) looks like this:
+The `spectate download` command downloads and parses the Google Doc, converting it into JSON. For example, the parsed JSON output for [the template doc](https://docs.google.com/document/d/1JV2fVhKWMo1MHIJqL3oq10mRSOrWPO_iRnRkmD92N5g/edit) looks like this:
 
 ```json
 {
@@ -35,7 +35,7 @@ The `spectate download` command downloads and parses the Google Doc, converting 
 }
 ```
 
-The JSON data is written to the `.posthtmlrc`, a configuration file for PostHTML. PostHTML is a tool that transforms HTML to make developer's lives easier (e.g. by allowing for loops and switch statements in HTML). Most importantly, it allows us to access external data (e.g. variables that represent the ArchieML output) inside HTML files. The `.posthtmlrc` output for the template Doc looks like this:
+The JSON is stored in the `.posthtmlrc` file in your project, a configuration file for PostHTML. PostHTML is a tool that makes HTML more expressive. For instance, you can use for loops and switch statements in PostHTML. Most importantly, it allows us to access external data (e.g. variables that represent the ArchieML output) inside HTML files. The `.posthtmlrc` output for the template Doc looks like this:
 
 ```json
 {
@@ -85,11 +85,9 @@ The JSON data is written to the `.posthtmlrc`, a configuration file for PostHTML
 }
 ```
 
-It looks slightly different. The top-level key is "plugins". The values inside of this object tell PostHTML what plugins (i.e. transformations) we want to be applied to our HTML. The first plugin is "posthtml-include". The [PostHTML Include](https://github.com/posthtml/posthtml-include) plugin lets us use `<include>`'s so one HTML file can "import" another in a specified location. This helps to modularize/split up our HTML files. The second plugin is "posthtml-expressions". All the ArchieML data is now in the "locals" object of the "posthtml-expressions" object ([here's why](https://github.com/posthtml/posthtml-expressions#locals)).
+It looks slightly different than the original ArchieML JSON. The top-level key is "plugins". The values inside of this object tell PostHTML what plugins (i.e. transformations) we want to applly to our HTML. The first plugin is "posthtml-include". The [PostHTML Include](https://github.com/posthtml/posthtml-include) plugin lets us use special `<include>` tags that allow HTML files to "import" other HTML files at specified locations. This is useful for splitting up and reusing snippets of HTML code. The second plugin is "posthtml-expressions". All the ArchieML data gets put into the "locals" object of the "posthtml-expressions" object, since every key of the "locals" object is a variable we can use in the HTML (see [the PostHTML expressions documentation](https://github.com/posthtml/posthtml-expressions#locals)).
 
-Every key of the "locals" object is a variable we can use in the HTML (see [the PostHTML expressions documentation](https://github.com/posthtml/posthtml-expressions#locals)). We aren't just limited to loading strings, we can also use things like [conditional logic](https://github.com/posthtml/posthtml-expressions#conditionals) and [looping](https://github.com/posthtml/posthtml-expressions#loops).
-
-Take a look at the midsection of `src/index.html`:
+Now, take a look at the midsection of `src/index.html`:
 
 ```html
 <div class="story">
@@ -116,4 +114,4 @@ Take a look at the midsection of `src/index.html`:
 </div>
 ```
 
-It [loops](https://github.com/posthtml/posthtml-expressions#loops) through the variable `body` (consult the ArchieML part at the top to see what's in this variable). It then uses a [switch statement](https://github.com/posthtml/posthtml-expressions#switch-statement) on the `type` property of every `item` in `body` ([why does `type` exist?](http://archieml.org/#freeform-arrays)).
+It [loops](https://github.com/posthtml/posthtml-expressions#loops) through the variable `body` (consult the ArchieML part at the top to see what's in this variable). Each element of the `body` array is called `item`. We then use a [switch statement](https://github.com/posthtml/posthtml-expressions#switch-statement) on the `type` property of every `item` in `body` ([why does `type` exist?](http://archieml.org/#freeform-arrays)).
