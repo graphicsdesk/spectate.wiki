@@ -1,10 +1,10 @@
-## Table of contents
+The most important directory in a Spectate project is `src/`. It contains all your HTML, CSS, and JavaScript. Inside `src/`, the `index.html` file pieces everything together: it uses (and reuses) small chunks of HTML from the `partials/` directory; it references your main CSS file (`style.scss`) and your main JavaScript file (`script.js`).
 
-## HTML and Google Docs
+## `src/index.html` and Google Docs
 
 (This section assumes you are comfortable with [HTML](https://docs.google.com/document/d/1qC8zC7lfk4TyNe2XIGwAVOa-oVDxmbnvwOGkqkguaZA/edit#heading=h.3gi99aop4c9n).)
 
-The main driver of a Spectate web page is the `src/index.html` file. It uses data from an external source to create a web page. The most important piece of data used in `src/index.html` is an array of elements (a paragraph, an image, and a graphic are examples of an "element"). This array governs the placement of every paragraph, image, graphic, etc. on the web page. Spectate looks at each element of the array, and depending on the type of the element it is (paragraph, image, etc.), it adds the appropriate HTML to the web page. For instance, if Spectate sees a paragraph element, it will simply stack this HTML snippet onto the page:
+The main driver of a Spectate web page is the `src/index.html` file. It uses data from an external source to create a web page. The most important piece of data used to create a web page is an array of elements (a paragraph, an image, and a graphic are examples of an "element"). This array governs the placement of every paragraph, image, graphic, and subheader on the web page. Spectate looks at each element of the array, and depending on the type of the element it is (paragraph, image, etc.), it adds the appropriate HTML to the web page. For instance, if Spectate sees a paragraph element, it will simply stack this HTML snippet onto the page:
 ```html
 <p class="paragraph">{ element data }</p>
 ```
@@ -21,7 +21,7 @@ In Spectate, "graphics" are just custom snippets of HTML. If Spectate sees a gra
 
 Spectate does this for every element of an array called `body`. Each element is an object with two keys: `type` and `value`. The value of `type` describes the kind of element we are trying to add (e.g. paragraph, image, graphic). The value of `value` is the actual data associated with that element (e.g. words, image URL, custom HTML).
 
-To define the array, we could write it in JavaScript as an array of objects. But to make our lives easier, and to more smoothly work with words reporters, Spectate uses a Google Doc that is written in a special syntax that can be automatically parsed into an array of `type`-`value` objects. This special syntax is a markup language called ArchieML. Please read through the [ArchieML introduction](http://archieml.org/) up to and including the "freeform arrays" section.
+To define the array, Spectate uses a Google Doc that is written in a special syntax that can be automatically parsed into an array of `type`-`value` objects. This special syntax is a markup language called ArchieML. Please read through the [ArchieML introduction](http://archieml.org/) up to and including the "freeform arrays" section.
 
 So what we want is `body` to be a freeform array. A Google Doc with this content…
 ```
@@ -59,7 +59,7 @@ Nutgraf. What is the meat of the story? Why does this matter?
 }
 ```
 
-As seen in the [Spectate Template Doc](https://docs.google.com/document/d/1JV2fVhKWMo1MHIJqL3oq10mRSOrWPO_iRnRkmD92N5g/edit), we customarily also define variables such as `headline`, `byline`, and `date`. The resulting JSON data becomes:
+As seen in the [Spectate Template Doc](https://docs.google.com/document/d/1JV2fVhKWMo1MHIJqL3oq10mRSOrWPO_iRnRkmD92N5g/edit), we customarily also define variables such as `headline`, `byline`, and `date`. The resulting data becomes:
 ```json
 {
   "headline": "The U.S. and Ivy League schools were late to respond to COVID-19.",
@@ -108,11 +108,11 @@ Notice in the `src/index.html` that there is a link to one stylesheet:
 <link rel="stylesheet" href="./styles.scss" />
 ```
 
-Put all your CSS (and [SCSS](https://sass-lang.com/) if you want) into `src/styles.scss`.
+Put all your CSS (and [SCSS](https://sass-lang.com/) if you want) into `src/styles.scss`. `style.scss` can reference/import other styling files from the `src/styles/` directory. It's highly recommended that you make a separate styling file for each major chunk of your project (e.g. two big graphics that don't share the same form and styling).
 
 Notice this other line:
 ```html
 <script src="./script.js"></script>
 ```
 
-All the JavaScript goes into `src/script.js`. It's recommended that for every graphic, you create a separate JavaScript file called `./src/scripts/file-name.js` (replace `file-name.js` with a better filename). Then, import that file into the main `src/script.js` by adding `import './scripts/file-name.js` somewhere at the top of `script.js`.
+All the JavaScript goes into `src/script.js`. `script.js` can also reference other JavaScript files. Again, it's recommended that you make separate files for each major feature of your project, and that you organize all these files into `src/scripts/`. Don't forget to import it in the main `script.js` file by adding `import './scripts/file-name.js` somewhere at the top of `script.js`.
