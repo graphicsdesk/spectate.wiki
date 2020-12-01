@@ -1,10 +1,12 @@
-The most important directory in a Spectate project is `src/`. It contains all your HTML, CSS, and JavaScript. Inside `src/`, the `index.html` file pieces everything together: it uses (and reuses) small chunks of HTML from the `partials/` directory; it references your main CSS file (`style.scss`) and your main JavaScript file (`script.js`).
+At its core, Spectate is a utility that copies template files into a directory. When you create a Spectate project with `spectate create`, you copy a number of directories of files into your current directory.
+
+The most important directory in a Spectate project is `src/`. It contains all your HTML, CSS, and JavaScript.
 
 ## `src/index.html` and Google Docs
 
 (This section assumes you are comfortable with [HTML](https://docs.google.com/document/d/1qC8zC7lfk4TyNe2XIGwAVOa-oVDxmbnvwOGkqkguaZA/edit#heading=h.3gi99aop4c9n).)
 
-The main driver of a Spectate web page is the `src/index.html` file. It uses data from an external source to create a web page. The most important piece of data used to create a web page is an array of elements (a paragraph, an image, and a graphic are examples of an "element"). This array governs the placement of every paragraph, image, graphic, and subheader on the web page. Spectate looks at each element of the array, and depending on the type of the element it is (paragraph, image, etc.), it adds the appropriate HTML to the web page. For instance, if Spectate sees a paragraph element, it will simply stack this HTML snippet onto the page:
+The main driver of a Spectate web page is the `src/index.html` file. It uses data from an external source to create a web page. We reporters provide that data (we'll get to the how later). The most important piece of data used to create a web page is an array of elements called `body`. (An "element" could be a paragraph, image, graphic, etc.) This array governs the placement of every paragraph, image, graphic, and subheader on the web page. Spectate loops through the array, and for each element adds the appropriate HTML to the web page. For instance, if Spectate sees a paragraph element, it will simply stack this HTML snippet onto the page:
 ```html
 <p class="paragraph">{ element data }</p>
 ```
@@ -19,9 +21,9 @@ In Spectate, "graphics" are just custom snippets of HTML. If Spectate sees a gra
 { element data }
 ```
 
-Spectate does this for every element of an array called `body`. Each element is an object with two keys: `type` and `value`. The value of `type` describes the kind of element we are trying to add (e.g. paragraph, image, graphic). The value of `value` is the actual data associated with that element (e.g. words, image URL, custom HTML).
+We have to manually tell Spectate what the type of each element is. That's why each element is actually not a string, but an object with two keys: `type` and `value`. The value of `type` describes the kind of element we are trying to add (e.g. paragraph, image, graphic). The value of `value` is the actual data associated with that element (e.g. words, image URL, custom HTML).
 
-To define the array, Spectate uses a Google Doc that is written in a special syntax that can be automatically parsed into an array of `type`-`value` objects. This special syntax is a markup language called ArchieML. Please read through the [ArchieML introduction](http://archieml.org/) up to and including the "freeform arrays" section.
+To define the `body` array, Spectate uses a Google Doc that is written in a special syntax that can be automatically parsed into an array of `type`-`value` objects. This special syntax is a markup language called ArchieML. Please read through the [ArchieML introduction](http://archieml.org/) up to and including the "freeform arrays" section.
 
 So what we want is `body` to be a freeform array. A Google Doc with this content…
 ```
@@ -95,9 +97,9 @@ The `spectate download` command downloads and parses your Google Doc, exposing a
 </each>
 ```
 
-It [loops](https://github.com/posthtml/posthtml-expressions#loops) through the `body` variable. Each element of the `body` array is called `item`. We then use a [switch statement](https://github.com/posthtml/posthtml-expressions#switch-statement) on the `type` property of every `item` in `body` to include the HTML snippet that corresponds to each type of element. Note that this is not real HTML. HTML does not have for loops or any advanced logic. This is [PostHTML](https://github.com/posthtml/posthtml): an extension of HTML that allows more expressibility.
+It [loops](https://github.com/posthtml/posthtml-expressions#loops) through the `body` variable. Each element of the `body` array is called `item`. We use a [switch statement](https://github.com/posthtml/posthtml-expressions#switch-statement) on the `type` property of every `item` in `body` to include the HTML snippet that corresponds to each type of element. Note that this is not real HTML. HTML does not have for loops or any advanced logic. This is [PostHTML](https://github.com/posthtml/posthtml): an extension of HTML that allows more expressibility.
 
-Recall that the value of a graphic element needs to be an object with one field, "asset", which is the name of your custom HTML file. Notice that if an element of the `body` array has type "graphic", we can't just include a file with `{{ item.value.asset }}` as the value. This is due to some peculiarities about the order in which PostHTML transforms all this into normal HTML. Thus, you have to manually enter the filename of each HTML file.
+Note that the value of a graphic element needs to be an object with one field, "asset", which is the name of your custom HTML file. Also note that if an element of the `body` array has type "graphic", we can't just include a file with `{{ item.value.asset }}` as the value. This is due to some peculiarities about the order in which PostHTML transforms all this into normal HTML. Thus, you have to manually enter the filename of each HTML file.
 
 ## Styling and scripting
 
@@ -108,7 +110,7 @@ Notice in the `src/index.html` that there is a link to one stylesheet:
 <link rel="stylesheet" href="./styles.scss" />
 ```
 
-Put all your CSS (and [SCSS](https://sass-lang.com/) if you want) into `src/styles.scss`. `style.scss` can reference/import other styling files from the `src/styles/` directory. It's highly recommended that you make a separate styling file for each major chunk of your project (e.g. two big graphics that don't share the same form and styling).
+Put all your CSS (or [SCSS](https://sass-lang.com/) if you want) into `src/styles.scss`. `style.scss` can reference/import other styling files from the `src/styles/` directory. It's highly recommended that you make a separate styling file for each major chunk of your project (e.g. two big graphics that don't share the same form and styling).
 
 Notice this other line:
 ```html
