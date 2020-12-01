@@ -1,6 +1,6 @@
 ## Instructions
 
-1. In the `package.json` file, set "USE_COVER_HED" to true.
+1. In the `package.json` file, set "USE_COVER_HED" to true. Run `spectate download`.
 
 2. In your Google Doc, add two top-level fields (like `headline` and `date`):
 ```
