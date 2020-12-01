@@ -10,11 +10,11 @@ Adding a graphic to a Spectate project is essentially inserting a custom HTML fi
 {}
 ```
 
-(Replace `YOUR_FILE.html` with the filename of your HTML file inside the `src/` directory.)
+Replace `YOUR_FILE.html` with the filename of your HTML file inside the `src/` directory. If you want the graphic above the headline, paste the graphic object inside `top` (underneath the green text that says `[+top]`).
 
 3. Run `spectate download` in the project directory.
 
-4. In `src/index.html`, find the switch statement inside `<div class="story">` (should be around line 45). Find the graphic case (`<case n="'graphic'">`). Add a new `<if>` statement next to the existing ones. It should be of the form:
+4. In `src/index.html`, find the switch statement inside `<div class="story">` (should be around line 45 for `body` and line 24 for `top`). Find the graphic case (`<case n="'graphic'">`). Add an `<if>` statement next to the existing ones. It should be of the form:
 
 ```
 <if condition="item.value.asset === 'YOUR_FILE.html`'">
