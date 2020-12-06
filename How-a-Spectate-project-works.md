@@ -2,9 +2,7 @@ Spectate only does 2 things:
 1. Copy template files into a folder (this folder becomes a "Spectate project")
 2. Publish a Spectate project onto [columbiaspectator.com](http://columbiaspectator.com/)
 
-This page will walk through the file structure of a Spectate project and where and how to code. Publishing instructions can be found on the official [README](https://github.com/graphicsdesk/spectate#publishing-on-github-pages).
-
-# Development
+This page walks through the file structure of a Spectate project and where and how to code. Publishing instructions can be found on the official [README](https://github.com/graphicsdesk/spectate#publishing-on-github-pages).
 
 The most important directory in a Spectate project is `src/`. It contains all your CSS, JavaScript, and HTML (including [ai2html](http://ai2html.org/) output).
 
@@ -113,9 +111,9 @@ Notice that we barely include any of the actual HTML for a paragraph/image/etc. 
 
 Note that the value of a graphic element needs to be an object with one field, "asset", which is the name of your custom HTML file. Also note that if an element of the `body` array has type "graphic", we can't just include a file with `{{ item.value.asset }}` as the value. This is due to some peculiarities about the order in which PostHTML transforms all this into normal HTML. Thus, you have to manually enter the filename of each HTML file.
 
-## Styling and scripting
+## CSS
 
-(This section assumes you are comfortable with [CSS and JavaScript](https://docs.google.com/document/d/1qC8zC7lfk4TyNe2XIGwAVOa-oVDxmbnvwOGkqkguaZA/edit#heading=h.3gi99aop4c9n).)
+(This section assumes you are comfortable with [CSS](https://docs.google.com/document/d/1qC8zC7lfk4TyNe2XIGwAVOa-oVDxmbnvwOGkqkguaZA/edit#heading=h.3gi99aop4c9n).)
 
 Take a look at the top of `src/index.html`. There is a link to one stylesheet:
 ```html
@@ -123,6 +121,10 @@ Take a look at the top of `src/index.html`. There is a link to one stylesheet:
 ```
 
 Put all your CSS (or [SCSS](https://sass-lang.com/) if you want) into `src/styles.scss`. `style.scss` can reference/import other styling files from the `src/styles/` directory. It's highly recommended that you make a separate styling file for each major chunk of your project (e.g. two big graphics that don't share the same form and styling). For example, if you have a stylesheet `src/styles/scatter-plot.scss`, you can import it in `src/styles.scss` with the line `@import styles/scatter-plot`.
+
+## JS
+
+(This section assumes you are comfortable with [JS](https://docs.google.com/document/d/1qC8zC7lfk4TyNe2XIGwAVOa-oVDxmbnvwOGkqkguaZA/edit#heading=h.i6r5sgxqszvw).)
 
 Notice this other line:
 ```html
