@@ -48,7 +48,7 @@ div#pb-root
   section#bottom
 ```
 
-This almost completely reduces style and layout conflicts that used to result from Spectate projects being stored in deeply nested containers. The hoisting function, `hoistArticle()`, is run only when `section#main` exists, which is detected using [`requestAnimationFrame()`](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame).
+This almost completely reduces style and layout conflicts that used to result from Spectate projects being stored in deeply nested containers. The hoisting function, [`hoistArticle()`](https://github.com/graphicsdesk/spectate/blob/e6fc325f153557fff5181b4d03125a9ef81d29a8/templates/default/src/scripts/page.js#L30), is run only when `section#main` exists, which is detected using [`requestAnimationFrame()`](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame).
 
 ## Spectate commands
 
