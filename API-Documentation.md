@@ -29,7 +29,7 @@ Two other configuration keys, `IS_EMBED` and `DOC_URL`, are explained in the [`s
 
 ### Article hoisting
 
-Arc stories are server-side rendered into an `<article>` node that is pushed deep into various Bootstrap grid elements and Arc styling containers. The uppermost structure looks like this:
+Our stories are server-side rendered by Arc into an `<article>` node that is pushed deep into various Bootstrap grid elements and Arc styling containers. The uppermost structure looks like this:
 ```
 div#pb-root
   section#top
@@ -40,7 +40,7 @@ div#pb-root
   section#bottom
 ```
 
-At runtime, the uppermost container `section#main` is replaced with the `<article>` node. The structure becomes:
+The extra containers impose a lot of annoying styling onto our stories. Thus, Spectate includes a few lines of code in every Spectate project that implements "article hoisting": when an article page loads, the uppermost container (`section#main`) is directly replaced with the `<article>` node. The structure becomes:
 ```
 div#pb-root
   section#top
