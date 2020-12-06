@@ -1,27 +1,37 @@
-At its core, Spectate is a utility that copies template files into a directory. When you create a Spectate project with `spectate create`, you copy a number of directories of files into your current directory.
+Spectate only does 2 things:
+1. Copy template files into a folder (this folder becomes a "Spectate project")
+2. Publish a Spectate project onto [columbiaspectator.com](http://columbiaspectator.com/)
 
-The most important directory in a Spectate project is `src/`. It contains all your HTML, CSS, and JavaScript.
+This page will walk through the file structure of a Spectate project and where and how to code. Publishing instructions can be found on the official [README](https://github.com/graphicsdesk/spectate#publishing-on-github-pages).
 
-## `src/index.html` and Google Docs
+# Development
+
+The most important directory in a Spectate project is `src/`. It contains all your CSS, JavaScript, and HTML (including [ai2html](http://ai2html.org/) output).
+
+## HTML and Google Docs
 
 (This section assumes you are comfortable with [HTML](https://docs.google.com/document/d/1qC8zC7lfk4TyNe2XIGwAVOa-oVDxmbnvwOGkqkguaZA/edit#heading=h.3gi99aop4c9n).)
 
-The main driver of a Spectate web page is the `src/index.html` file. It uses data from an external source to create a web page. We reporters provide that data (we'll get to the how later). The most important piece of data used to create a web page is an array of elements called `body`. (An "element" could be a paragraph, image, graphic, etc.) This array governs the placement of every paragraph, image, graphic, and subheader on the web page. Spectate loops through the array, and for each element adds the appropriate HTML to the web page. For instance, if Spectate sees a paragraph element, it will simply stack this HTML snippet onto the page:
+The main driver of a Spectate web page is the `src/index.html` file. It uses data from an external source to create a web page. We reporters provide that data (we'll get to the how later). The most important piece of data used to create the web page is an array of **elements** called `body`. (An **element** could be a paragraph, image, graphic, etc.) Spectate loops through the array, and for each element adds the appropriate HTML to the web page.
+
+For example, suppose you want your article to contain a paragraph, an image, some HTML, and then another paragraph. Your `body` array would consist of those four elements in that order. When Spectate loops through `body`, it sees the paragraph element first, and it simply stacks the following HTML snippet onto the page:
 ```html
 <p class="paragraph">{ element data }</p>
 ```
 
-If Spectate sees an image element, it will add this HTML:
+When Spectate sees the image element, it adds this HTML:
 ```html
 <img src="{ element data }"/>
 ```
 
-In Spectate, "graphics" are just custom snippets of HTML. If Spectate sees a graphic element, it will add this HTML:
+When Spectate sees the next element, it will add this HTML:
 ```html
 { element data }
 ```
 
-We have to manually tell Spectate what the type of each element is. That's why each element is actually not a string, but an object with two keys: `type` and `value`. The value of `type` describes the kind of element we are trying to add (e.g. paragraph, image, graphic). The value of `value` is the actual data associated with that element (e.g. words, image URL, custom HTML).
+Finally, it adds another `<p>` element.
+
+Somehow, we have to tell Spectate what the type of each element is. That's why each element is actually not just a paragraph or image URL, but an object with two keys: `type` and `value`. The value of `type` describes the kind of element we are trying to add (e.g. paragraph, image, graphic). The value of `value` is the actual data associated with that element (e.g. words, image URL, custom HTML).
 
 To define the `body` array, Spectate uses a Google Doc that is written in a special syntax that can be automatically parsed into an array of `type`-`value` objects. This special syntax is a markup language called ArchieML. Please read through the [ArchieML introduction](http://archieml.org/) up to and including the "freeform arrays" section.
 
@@ -97,7 +107,9 @@ The `spectate download` command downloads and parses your Google Doc, exposing a
 </each>
 ```
 
-It [loops](https://github.com/posthtml/posthtml-expressions#loops) through the `body` variable. Each element of the `body` array is called `item`. We use a [switch statement](https://github.com/posthtml/posthtml-expressions#switch-statement) on the `type` property of every `item` in `body` to include the HTML snippet that corresponds to each type of element. Note that this is not real HTML. HTML does not have for loops or any advanced logic. This is [PostHTML](https://github.com/posthtml/posthtml): an extension of HTML that allows more expressibility.
+(Note that HTML doesn't have for loops or variables. `index.html` is actually written in [PostHTML](https://github.com/posthtml/posthtml), an extension of HTML that makes life easier.) We see that `index.html` [loops](https://github.com/posthtml/posthtml-expressions#loops) through the `body` variable. Each element of the `body` array is called `item`. We use a [switch statement](https://github.com/posthtml/posthtml-expressions#switch-statement) on the `type` property of every `item` in `body` to include the HTML snippet that corresponds to each type of element. 
+
+Notice that we barely include any of the actual HTML for a paragraph/image/etc. We instead use partials: small snippets of HTML that can be dynamically reused. Generally speaking, you should mostly not modify `index.html` and just include new partials.
 
 Note that the value of a graphic element needs to be an object with one field, "asset", which is the name of your custom HTML file. Also note that if an element of the `body` array has type "graphic", we can't just include a file with `{{ item.value.asset }}` as the value. This is due to some peculiarities about the order in which PostHTML transforms all this into normal HTML. Thus, you have to manually enter the filename of each HTML file.
 
@@ -105,16 +117,16 @@ Note that the value of a graphic element needs to be an object with one field, "
 
 (This section assumes you are comfortable with [CSS and JavaScript](https://docs.google.com/document/d/1qC8zC7lfk4TyNe2XIGwAVOa-oVDxmbnvwOGkqkguaZA/edit#heading=h.3gi99aop4c9n).)
 
-Notice in the `src/index.html` that there is a link to one stylesheet:
+Take a look at the top of `src/index.html`. There is a link to one stylesheet:
 ```html
 <link rel="stylesheet" href="./styles.scss" />
 ```
 
-Put all your CSS (or [SCSS](https://sass-lang.com/) if you want) into `src/styles.scss`. `style.scss` can reference/import other styling files from the `src/styles/` directory. It's highly recommended that you make a separate styling file for each major chunk of your project (e.g. two big graphics that don't share the same form and styling).
+Put all your CSS (or [SCSS](https://sass-lang.com/) if you want) into `src/styles.scss`. `style.scss` can reference/import other styling files from the `src/styles/` directory. It's highly recommended that you make a separate styling file for each major chunk of your project (e.g. two big graphics that don't share the same form and styling). For example, if you have a stylesheet `src/styles/scatter-plot.scss`, you can import it in `src/styles.scss` with the line `@import styles/scatter-plot`.
 
 Notice this other line:
 ```html
 <script src="./script.js"></script>
 ```
 
-All the JavaScript goes into `src/script.js`. `script.js` can also reference other JavaScript files. Again, it's recommended that you make separate files for each major feature of your project, and that you organize all these files into `src/scripts/`. Don't forget to import it in the main `script.js` file by adding `import './scripts/file-name.js` somewhere at the top of `script.js`.
+All the JavaScript goes into `src/script.js`. Take a look at `script.js`. It just includes boilerplate for fading in the navbar. Again, it's recommended that you make separate files for each major feature of your project, and that you organize all these files into `src/scripts/`. Don't forget to import it in the main `script.js` file by adding `import './scripts/file-name.js` somewhere at the top of `script.js`.
