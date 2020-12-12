@@ -38,3 +38,7 @@ module.exports = {
 
 Now all `<style>` elements in your components that have a `type="text/sass"` or `lang="sass"` attribute will be preprocessed by sass.
 
+## ESLint
+
+https://github.com/sveltejs/eslint-plugin-svelte3
+
