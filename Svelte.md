@@ -42,3 +42,6 @@ Now all `<style>` elements in your components that have a `type="text/sass"` or 
 
 https://github.com/sveltejs/eslint-plugin-svelte3
 
+## Troubleshooting
+
+See https://github.com/DeMoorJasper/parcel-plugin-svelte/issues/152
