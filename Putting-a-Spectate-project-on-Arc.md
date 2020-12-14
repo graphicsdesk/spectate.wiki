@@ -12,4 +12,4 @@ Make sure no other text in the story is in Arc. The story should only be HTML.
 
 The story is ready to be published!
 
-If you update the story copy, tell the reporter/developer to re-download the Doc and publish.
+If you update the story copy, tell the reporter/developer to re-download the Doc (`spectate download`) and re-push the build (`spectate gh-publish`).
