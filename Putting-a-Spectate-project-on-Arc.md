@@ -8,4 +8,6 @@ To add an HTML block, click the plus button:
 
 Drag in an HTML block. Click "edit". Remove all the existing text. Paste the contents of `index.html` into that block. Click "Update" at the bottom of the HTML block.
 
+Make sure no other text in the story is in Arc. The story should only be HTML.
+
 The story is ready to be published!
