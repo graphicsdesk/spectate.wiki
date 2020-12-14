@@ -11,3 +11,5 @@ Drag in an HTML block. Click "edit". Remove all the existing text. Paste the con
 Make sure no other text in the story is in Arc. The story should only be HTML.
 
 The story is ready to be published!
+
+If you update the story copy, tell the reporter/developer to re-download the Doc and publish.
