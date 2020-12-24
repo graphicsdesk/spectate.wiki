@@ -29,26 +29,35 @@ Two other configuration keys, `IS_EMBED` and `DOC_URL`, are explained in the [`s
 
 ### Article hoisting
 
-Our stories are server-side rendered by Arc into an `<article>` node that is pushed deep into various Bootstrap grid elements and Arc styling containers. The uppermost structure looks like this:
-```
-div#pb-root
-  section#top
-  section#main
-    ..
-      article
-    ..
-  section#bottom
+Even though we can directly put HTML and text into our content management system Ellipsis, all of it is pushed deep into various nested container and grid elements. Below is a screenshot of the element structure of a general story on columbiaspectator.com. The story doesn't start until the `<article>` node at the bottom.
+
+![image](https://user-images.githubusercontent.com/15334952/103104914-4c586700-45f8-11eb-87a0-ca0bf7aa84ff.png)
+
+Spectate HTML gets pushed into those containers too, and it seriously messes up the styling and layout of a story.
+
+As seen in the screenshot, the uppermost structure of a columbiaspectator.com story looks like this:
+
+```html
+<div id="pb-root">
+  <section id="top"> ... </section>
+  <section id="main">
+    ...
+      <article> ... </article>
+    ...
+  </section>
+  <section id="bottom"> ... </section>
+</div>
 ```
 
-The extra containers impose a lot of annoying styling onto our stories. Thus, Spectate includes a few lines of code in every Spectate project that implements "article hoisting": when an article page loads, the uppermost container (`section#main`) is directly replaced with the `<article>` node. The structure becomes:
-```
-div#pb-root
-  section#top
-  article
-  section#bottom
+`div#pb-root` doesn't impose any styling constraints. `section#main` is where it starts getting annoying. Thus, every Spectate project contains a few lines of code that implements "article hoisting": when the page loads, the uppermost container `section#main` is directly replaced with the inner `article` node. The structure becomes:
+```html
+<div id="pb-root">
+  <section id="top"> ... </section>
+  <article> ... </article>
+  <section id="bottom"> ... </section>
 ```
 
-This almost completely reduces style and layout conflicts that used to result from Spectate projects being stored in deeply nested containers. The hoisting function, [`hoistArticle()`](https://github.com/graphicsdesk/spectate/blob/e6fc325f153557fff5181b4d03125a9ef81d29a8/templates/default/src/scripts/page.js#L30), is run only when `section#main` exists, which is detected using [`requestAnimationFrame()`](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame).
+This almost completely reduces style and layout conflicts that used to result from Spectate projects being stored in deeply nested containers. The hoisting function, [`hoistArticle()`](https://github.com/graphicsdesk/spectate/blob/master/templates/default/src/scripts/page.js#L32), is run only when `section#main` exists, which is detected using [`requestAnimationFrame()`](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame).
 
 ## Spectate commands
 
