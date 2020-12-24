@@ -80,7 +80,9 @@ As seen in the [Spectate Template Doc](https://docs.google.com/document/d/1JV2fV
 }
 ```
 
-The `spectate download` command downloads and parses your Google Doc, exposing all the top-level keys as variables that are available in `src/index.html`. Take a look at the midsection of `src/index.html`:
+The `spectate download` command downloads and parses your Google Doc, exposing all the top-level keys (e.g. `body`, `headline`) as variables that are available in `src/index.html`.
+
+Take a look at the midsection of `src/index.html`:
 
 ```html
 <each loop="item in body">
@@ -105,9 +107,9 @@ The `spectate download` command downloads and parses your Google Doc, exposing a
 </each>
 ```
 
-(Note that HTML doesn't have for loops or variables. `index.html` is actually written in [PostHTML](https://github.com/posthtml/posthtml), an extension of HTML that makes life easier.) We see that `index.html` [loops](https://github.com/posthtml/posthtml-expressions#loops) through the `body` variable. Each element of the `body` array is called `item`. We use a [switch statement](https://github.com/posthtml/posthtml-expressions#switch-statement) on the `type` property of every `item` in `body` to include the HTML snippet that corresponds to each type of element. 
+We see that `index.html` [loops](https://github.com/posthtml/posthtml-expressions#loops) through the `body` variable. Each element of the `body` array is called `item`. We use a [switch statement](https://github.com/posthtml/posthtml-expressions#switch-statement) on the `type` property of every `item` in `body` to include the HTML snippet that corresponds to each type of element. (Note that HTML doesn't have for loops or variables. `index.html` is actually written in [PostHTML](https://github.com/posthtml/posthtml), an extension of HTML that makes life easier.)
 
-Notice that we barely include any of the actual HTML for a paragraph/image/etc. We instead use partials: small snippets of HTML that can be dynamically reused. Generally speaking, you should mostly not modify `index.html` and just include new partials.
+Notice that we barely include any of the actual HTML for a paragraph/image/etc. We instead use partials: small snippets of HTML that can be dynamically reused. Generally speaking, you should opt for including new partials rather than modifying `index.html`.
 
 Note that the value of a graphic element needs to be an object with one field, "asset", which is the name of your custom HTML file. Also note that if an element of the `body` array has type "graphic", we can't just include a file with `{{ item.value.asset }}` as the value. This is due to some peculiarities about the order in which PostHTML transforms all this into normal HTML. Thus, you have to manually enter the filename of each HTML file.
 
@@ -120,7 +122,7 @@ Take a look at the top of `src/index.html`. There is a link to one stylesheet:
 <link rel="stylesheet" href="./styles.scss" />
 ```
 
-Put all your CSS (or [SCSS](https://sass-lang.com/) if you want) into `src/styles.scss`. `style.scss` can reference/import other styling files from the `src/styles/` directory. It's highly recommended that you make a separate styling file for each major chunk of your project (e.g. two big graphics that don't share the same form and styling). For example, if you have a stylesheet `src/styles/scatter-plot.scss`, you can import it in `src/styles.scss` with the line `@import styles/scatter-plot`.
+Put all your [SCSS](https://sass-lang.com/) into `src/styles.scss` (SCSS is just CSS with better features, like nested selectors and variables). `style.scss` can reference/import other styling files from the `src/styles/` directory. It's highly recommended that you make a separate styling file for each major chunk of your project. (For instance, if your story has two big graphics that don't have much to do with each other, your code is more organized/navigable if the styling for those graphics are in separate files.) If you have a stylesheet `src/styles/scatter-plot.scss`, you can import it in `src/styles.scss` with the line `@import styles/scatter-plot`.
 
 ## JS
 
@@ -132,3 +134,7 @@ Notice this other line:
 ```
 
 All the JavaScript goes into `src/script.js`. Take a look at `script.js`. It just includes boilerplate for fading in the navbar. Again, it's recommended that you make separate files for each major feature of your project, and that you organize all these files into `src/scripts/`. Don't forget to import it in the main `script.js` file by adding `import './scripts/file-name.js` somewhere at the top of `script.js`.
+
+### D3
+
+Rather than loading all of D3 as a script or package, opt to install the different libraries of d3 individually. For instance, if you only need `select`, install just the `d3-selection` library. This makes JavaScript builds much smaller.
