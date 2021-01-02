@@ -4,6 +4,14 @@ Spectate has two main functions:
 
 This page walks through the file structure of a Spectate project and where and how to code. Publishing instructions can be found on the main [README](https://github.com/graphicsdesk/spectate#publishing-on-github-pages).
 
+-----
+
+## Table of contents
+
+* [HTML and Google Docs](HTML-and-Google-Docs): How the Google Doc drives a Spectate page
+* [CSS](#CSS): Where to put your styles
+* [JS](#JS): Where to put your JavaScript
+
 The most important directory in a Spectate project is `src/`. It contains all your CSS, JavaScript, and HTML (including [ai2html](http://ai2html.org/) output).
 
 ## HTML and Google Docs
