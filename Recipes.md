@@ -1,3 +1,32 @@
+## Snowpack
+
+Install the necessary dependencies.
+```
+npm i -D snowpack snowpack-plugin-posthtml @snowpack/plugin-sass
+```
+
+If you want unmerged features from other branches:
+```
+$ [clone snowpack]
+$ [checkout desired branch]
+$ npm i -D path/to/snowpack/snowpack
+```
+
+Use this configuration file:
+```js
+module.exports = {
+  mount: { src: '/', data: '/'},
+  plugins: ['snowpack-plugin-posthtml', '@snowpack/plugin-sass'],
+  exclude: [
+    '/Users/jasonkao/Development/redlining-heat/data/**/*.{tif,topojson,osm,json}',
+    '/Users/jasonkao/Development/redlining-heat/data/Makefile',
+    '/Users/jasonkao/Development/redlining-heat/src/partials/*.html',
+  ],
+};
+```
+
+Partials must be ignored so that snowpack build doesn't try to read them independently (i.e. when they're not being `<include>`'d).
+
 ## Svelte
 
 ### Basic
