@@ -68,10 +68,13 @@ module.exports = {
     '/Users/jasonkao/Development/redlining-heat/data/Makefile',
     '/Users/jasonkao/Development/redlining-heat/src/partials/*.html',
   ],
+  buildOptions: {
+    metaUrlPath: 'underscore_snowpack'
+  }
 };
 ```
 
-Use your own excludes.
+Use your own excludes. The `buildOptions.metaUrlPath` just needs to [not start with an underscore](https://github.com/snowpackjs/snowpack/discussions/2419#discussioncomment-347133).
 
 Partials must be ignored so that snowpack build doesn't try to read them independently (i.e. when they're not being `<include>`'d).
 
