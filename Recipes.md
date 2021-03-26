@@ -1,32 +1,3 @@
-## Snowpack
-
-Install the necessary dependencies.
-```
-npm i -D snowpack snowpack-plugin-posthtml @snowpack/plugin-sass
-```
-
-If you want unmerged features from other branches:
-```
-$ [clone snowpack]
-$ [checkout desired branch]
-$ npm i -D path/to/snowpack/snowpack
-```
-
-Use this configuration file:
-```js
-module.exports = {
-  mount: { src: '/', data: '/'},
-  plugins: ['snowpack-plugin-posthtml', '@snowpack/plugin-sass'],
-  exclude: [
-    '/Users/jasonkao/Development/redlining-heat/data/**/*.{tif,topojson,osm,json}',
-    '/Users/jasonkao/Development/redlining-heat/data/Makefile',
-    '/Users/jasonkao/Development/redlining-heat/src/partials/*.html',
-  ],
-};
-```
-
-Partials must be ignored so that snowpack build doesn't try to read them independently (i.e. when they're not being `<include>`'d).
-
 ## Svelte
 
 ### Basic
@@ -67,10 +38,41 @@ module.exports = {
 
 Now all `<style>` elements in your components that have a `type="text/sass"` or `lang="sass"` attribute will be preprocessed by sass.
 
-## ESLint
+**ESLint:** https://github.com/sveltejs/eslint-plugin-svelte3
 
-https://github.com/sveltejs/eslint-plugin-svelte3
+**Troubleshooting:** See https://github.com/DeMoorJasper/parcel-plugin-svelte/issues/152
 
-## Troubleshooting
+## Snowpack
 
-See https://github.com/DeMoorJasper/parcel-plugin-svelte/issues/152
+Install the necessary dependencies.
+```
+npm i -D snowpack snowpack-plugin-posthtml @snowpack/plugin-sass
+```
+
+If you want unmerged features from other branches:
+```
+$ [clone snowpack]
+$ [checkout desired branch]
+$ npm i -D path/to/snowpack/snowpack
+```
+
+Use this configuration file:
+```js
+module.exports = {
+  mount: { src: '/', data: '/'},
+  plugins: ['snowpack-plugin-posthtml', '@snowpack/plugin-sass'],
+  exclude: [
+    '/Users/jasonkao/Development/redlining-heat/data/**/*.{tif,topojson,osm,json,geojson}*',
+    '/Users/jasonkao/Development/redlining-heat/data/scripts/*',
+    '/Users/jasonkao/Development/redlining-heat/data/holc-shapefile/*',
+    '/Users/jasonkao/Development/redlining-heat/data/Makefile',
+    '/Users/jasonkao/Development/redlining-heat/src/partials/*.html',
+  ],
+};
+```
+
+Use your own excludes.
+
+Partials must be ignored so that snowpack build doesn't try to read them independently (i.e. when they're not being `<include>`'d).
+
+The `styles.scss` link in `index.html` needs to be changed to `styles.css` because snowpack transforms it.
