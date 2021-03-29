@@ -46,7 +46,7 @@ Now all `<style>` elements in your components that have a `type="text/sass"` or 
 
 Install the necessary dependencies.
 ```
-npm i -D snowpack snowpack-plugin-posthtml @snowpack/plugin-sass
+npm i -D snowpack @jsonkao/snowpack-plugin-posthtml @snowpack/plugin-sass
 ```
 
 If you want unmerged features from other branches:
@@ -59,8 +59,13 @@ $ npm i -D path/to/snowpack/snowpack
 Use this configuration file:
 ```js
 module.exports = {
-  mount: { src: '/', data: '/'},
-  plugins: ['snowpack-plugin-posthtml', '@snowpack/plugin-sass'],
+  mount: { src: '/', data: '/', '.' : '/' },
+  plugins: ['@snowpack/plugin-sass',[
+    '@jsonkao/snowpack-plugin-posthtml',
+    {
+      root: './src'
+    },
+  ],],
   exclude: [
     '/Users/jasonkao/Development/redlining-heat/data/**/*.{tif,topojson,osm,json,geojson}*',
     '/Users/jasonkao/Development/redlining-heat/data/scripts/*',
@@ -70,7 +75,7 @@ module.exports = {
   ],
   buildOptions: {
     metaUrlPath: 'underscore_snowpack'
-  }
+  },
 };
 ```
 
